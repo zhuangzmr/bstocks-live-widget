@@ -1,0 +1,20 @@
+{
+  "name": "bstocks-live-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Always-on-top macOS desktop widget for real-time Binance bStocks and crypto market data.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhuangzmr/bstocks-live-widget.git"
+  },
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . 'BStocks Widget' --platform=darwin --arch=arm64 --out=build --overwrite --prune=true --asar --extend-info=electron-info.plist"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.0.2",
+    "electron": "^43.1.0"
+  }
+}

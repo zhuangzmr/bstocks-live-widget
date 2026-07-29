@@ -1,0 +1,14 @@
+node_modules/
+build/
+bstocks.iconset/
+bstocks.icns
+icon.png
+*.app
+*.dmg
+*.zip
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+

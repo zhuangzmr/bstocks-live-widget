@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://localhost:4173 https://data-api.binance.vision https://api.binance.com https://api-gcp.binance.com wss://data-stream.binance.vision:443 wss://stream.binance.com:443 wss://stream.binance.com:9443; img-src 'self' data:; style-src 'self'; script-src 'self'" />
+    <title>BStocks Live</title>
+    <link rel="stylesheet" href="widget.css" />
+  </head>
+  <body>
+    <header class="header drag-region">
+      <div class="brand-mark">B</div>
+      <div class="brand-copy">
+        <strong>BStocks Live</strong>
+        <div class="connection"><span id="status-dot"></span><span id="status-text">连接中</span><time id="last-updated"></time></div>
+      </div>
+      <div class="header-actions no-drag">
+        <button id="refresh" type="button" title="立即重新同步" aria-label="立即重新同步">↻</button>
+        <button id="add" type="button" title="添加或管理关注" aria-label="添加或管理关注">+</button>
+      </div>
+    </header>
+
+    <main id="watchlist" class="watchlist" aria-live="polite"></main>
+
+    <footer>
+      <span>Binance Spot · 逐笔成交推送 · USDT</span>
+      <a id="full-site" href="http://localhost:4173" target="_blank" rel="noreferrer">完整行情 ↗</a>
+    </footer>
+
+    <section id="detail-view" class="detail-view" aria-label="行情详情" hidden>
+      <header class="detail-header drag-region">
+        <button id="detail-back" class="detail-back no-drag" type="button" title="返回自选" aria-label="返回自选">‹</button>
+        <span id="detail-logo" class="symbol-logo detail-logo"></span>
+        <div class="detail-identity">
+          <strong id="detail-ticker">--<small>/USDT</small></strong>
+          <span id="detail-name">--</span>
+        </div>
+        <div class="detail-actions no-drag">
+          <button id="detail-refresh" type="button" title="刷新行情" aria-label="刷新行情">↻</button>
+          <button id="detail-favorite" type="button" title="切换关注" aria-label="切换关注">☆</button>
+        </div>
+      </header>
+
+      <main class="detail-body">
+        <section class="detail-price" aria-live="polite">
+          <div><strong id="detail-price">--</strong><small>USDT</small></div>
+          <span id="detail-change">--</span>
+        </section>
+
+        <section class="detail-metrics" aria-label="24小时行情">
+          <span><small>24h 高</small><strong id="detail-high">--</strong></span>
+          <span><small>24h 低</small><strong id="detail-low">--</strong></span>
+          <span><small>24h 成交额</small><strong id="detail-volume">--</strong></span>
+        </section>
+
+        <section class="chart-section" aria-label="K线走势">
+          <div class="chart-toolbar">
+            <strong>K线</strong>
+            <div class="interval-tabs" role="group" aria-label="K线周期">
+              <button type="button" data-interval="5m" class="active">5分</button>
+              <button type="button" data-interval="15m">15分</button>
+              <button type="button" data-interval="1h">1时</button>
+            </div>
+          </div>
+          <div id="chart-readout" class="chart-readout">
+            <time id="candle-time">--</time>
+            <span>开 <strong id="candle-open">--</strong></span>
+            <span>高 <strong id="candle-high">--</strong></span>
+            <span>低 <strong id="candle-low">--</strong></span>
+            <span>收 <strong id="candle-close">--</strong></span>
+            <span>量 <strong id="candle-volume">--</strong></span>
+          </div>
+          <div id="chart-shell" class="chart-shell">
+            <canvas id="kline-chart" aria-label="可缩放和拖动的K线图" title="滚轮缩放，按住拖动查看历史"></canvas>
+            <div id="chart-state" class="chart-state" role="status">
+              <span id="chart-state-text">正在加载 K 线</span>
+              <button id="chart-retry" type="button" hidden>重试</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="detail-footer">
+        <span><i id="detail-status-dot"></i><span id="detail-status">连接中</span></span>
+        <time id="detail-updated">--</time>
+        <span>Binance Spot</span>
+      </footer>
+    </section>
+
+    <dialog id="picker">
+      <div class="picker-heading">
+        <div><strong>添加关注</strong><span>25 个 bStocks + BTC + BNB，均为 USDT</span></div>
+        <button id="picker-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <label class="search"><span>⌕</span><input id="stock-search" type="search" placeholder="搜索代码或公司名称" autocomplete="off" /></label>
+      <div id="stock-list" class="stock-list"></div>
+    </dialog>
+
+    <script src="widget.js"></script>
+  </body>
+</html>
