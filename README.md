@@ -2,9 +2,10 @@
 
 一个常驻桌面的 macOS 实时行情小组件，使用 Binance Spot WebSocket 秒级推送。它采用独立桌面窗口而不是 WidgetKit，因为 WidgetKit 会被 macOS 限制后台刷新频率，无法满足实时行情需求。
 
+![BStocks Live macOS 桌面小组件成品界面](assets/screenshots/widget-live.jpg)
+
 配套完整网站：
 [zhuangzmr/bstocks-live-dashboard](https://github.com/zhuangzmr/bstocks-live-dashboard)。
-在线演示：[http://35.212.170.188/](http://35.212.170.188/)
 
 ## 功能
 
